@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exclusions and Cancellations: What the Price Leaves Out | Verdict Field</title>
+    <meta name="description" content="Entry, transfers, gratuities and cut-off times: how to read the exclusion and cancellation lines on a booking before paying, and what to do when plans move.">
+    <link rel="canonical" href="https://verdictfield.com/articles/klook-travel-field-7">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Exclusions and Cancellations: What the Price Leaves Out | Klook">
+    <meta property="og:description" content="Entry, transfers, gratuities and cut-off times: how to read the exclusion and cancellation lines on a booking before paying, and what to do when plans move.">
+    <meta property="og:url" content="https://verdictfield.com/articles/klook-travel-field-7">
+    <meta property="og:site_name" content="Verdict Field">
+    <meta name="twitter:card" content="summary">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #07070D;
+            --panel: #0F0F1A;
+            --magenta: #FF2E9A;
+            --cyan: #00E5FF;
+            --violet: #8B5CF6;
+            --white: #F2F2FA;
+            --muted: #8F8FA8;
+            --t: all 0.3s ease;
+        }
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg);
+            color: var(--white);
+            line-height: 1.8;
+        }
+        h1,h2,h3,h4 { font-family: 'Syne', sans-serif; text-transform: uppercase; }
+        .container { max-width: 1260px; margin: 0 auto; padding: 0 24px; }
+        header {
+            position: sticky; top: 0; z-index: 999;
+            background: rgba(7,7,13,0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,46,154,0.25);
+        }
+        .nav-wrap { display: flex; justify-content: space-between; align-items: center; height: 70px; }
+        .logo {
+            font-family: 'Syne', sans-serif; font-size: 21px; font-weight: 800;
+            text-decoration: none; color: var(--white); letter-spacing: 1px;
+        }
+        .logo span { color: var(--magenta); text-shadow: 0 0 16px rgba(255,46,154,0.7); }
+        .nav-links a {
+            color: var(--muted); text-decoration: none; margin-left: 28px;
+            font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; transition: var(--t);
+        }
+        .nav-links a:hover { color: var(--cyan); text-shadow: 0 0 12px rgba(0,229,255,0.6); }
+        .article-wrap { max-width: 820px; margin: 60px auto; }
+        .post-meta { color: var(--cyan); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 20px; }
+        .article-wrap h1 { font-size: 40px; line-height: 1.2; margin-bottom: 30px; }
+        .article-wrap h1 .grad {
+            background: linear-gradient(90deg, var(--magenta), var(--violet), var(--cyan));
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        .article-body p { font-size: 17px; color: var(--muted); margin-bottom: 22px; }
+        .article-body h2 { font-size: 25px; margin: 44px 0 20px; color: var(--magenta); text-shadow: 0 0 18px rgba(255,46,154,0.35); }
+        .pros-cons {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 40px 0; padding: 30px;
+            background: var(--panel); border: 1px solid rgba(255,255,255,0.1);
+            border-top: 2px solid var(--cyan);
+        }
+        .pros h3 { color: var(--cyan); margin-bottom: 14px; }
+        .cons h3 { color: var(--magenta); margin-bottom: 14px; }
+        .pros p, .cons p { color: var(--muted); font-size: 15px; margin-bottom: 6px; }
+        .buy-block {
+            text-align: center; padding: 44px;
+            background: var(--panel); border: 1px solid rgba(255,46,154,0.4);
+            margin: 50px 0; box-shadow: 0 0 36px rgba(255,46,154,0.12);
+        }
+        .buy-block h3 { margin-bottom: 16px; font-size: 24px; }
+        .buy-block p { color: var(--muted); margin-bottom: 8px; }
+        .btn-neon {
+            display: inline-block; margin-top: 18px; padding: 16px 44px;
+            background: var(--magenta); color: #07070D; text-decoration: none;
+            font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
+            box-shadow: 0 0 24px rgba(255,46,154,0.45); transition: var(--t);
+        }
+        .btn-neon:hover { transform: translateY(-3px); box-shadow: 0 0 40px rgba(255,46,154,0.7); }
+        .related-posts { margin-top: 70px; }
+        .related-posts h2 { font-size: 24px; margin-bottom: 24px; }
+        .related-posts a { color: var(--cyan); text-decoration: none; display: block; margin-bottom: 8px; }
+        .related-posts a:hover { text-shadow: 0 0 12px rgba(0,229,255,0.6); }
+        footer {
+            border-top: 1px solid rgba(255,46,154,0.2); padding: 56px 0 30px; margin-top: 80px;
+        }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 44px; }
+        .footer-col h4 { color: var(--magenta); margin-bottom: 18px; font-size: 14px; letter-spacing: 1px; }
+        .footer-col p { color: var(--muted); font-size: 14px; }
+        .footer-col a { display: block; color: var(--muted); text-decoration: none; margin-bottom: 10px; font-size: 14px; transition: var(--t); }
+        .footer-col a:hover { color: var(--cyan); }
+        .copyright { text-align: center; color: var(--muted); font-size: 13px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.06); }
+        @media(max-width:768px){ .pros-cons{grid-template-columns:1fr;} .footer-grid{grid-template-columns:1fr 1fr;} .article-wrap h1{font-size:30px;} }
+        @media(max-width:600px){ .footer-grid{grid-template-columns:1fr;} .nav-links{display:none;} }
+    </style>
+<style>.article-body table{width:100%;border-collapse:collapse;margin:28px 0;font-size:15px;color:var(--white)}.article-body th,.article-body td{border-bottom:1px solid rgba(0,229,255,.25);padding:10px 12px;text-align:left;vertical-align:top}.article-body th{color:var(--cyan);font-size:12px;letter-spacing:.08em;text-transform:uppercase}.article-body blockquote{margin:28px 0;padding:18px 22px;border-left:3px solid var(--magenta);background:var(--panel);color:var(--white);font-size:19px;line-height:1.55}.article-body ul{margin:0 0 22px 22px}.article-body li{margin-bottom:8px}</style>
+</head>
+<body>
+<header>
+    <div class="container nav-wrap">
+        <a href="../index.html" class="logo">VERDICT<span>FIELD</span></a>
+        <nav class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="../index.html#guides">Reviews</a>
+            <a href="../index.html#about">About Us</a>
+            <a href="../index.html#privacy">Privacy Policy</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container article-wrap">
+    <div class="post-meta">Published 2026-12-17 &middot; Updated 2026-12-17 | module: Travel</div>
+    <h1>Exclusions and Cancellations: What the Price Leaves Out</h1>
+
+    <div class="article-body">
+        <p>Two lines on a booking page do more damage than the price: the one that lists what is not included, and the one that says when a cancellation stops being possible. Both are written in smaller type than the photograph, and both are usually read after payment rather than before it. Klook's home page opens with "Your world of joy" and two doors — "Things to do" and "Nearby Hotels & Places to Stay" — and behind each door sits the same pair of questions: what does this price leave out, and what happens if I cannot go.</p>
+        <h2>What the price leaves out, and why it comes back</h2>
+        <p>Every listing has inclusions and exclusions, and it is the exclusions that turn a cheap ticket into an average day. Entry is usually the included part. Transport to the site, a meal, a locker, a guide's gratuity, a compulsory shuttle inside a park, a deposit for equipment — those are the lines that reappear as cash at the venue. None of them is hidden; they are written on the listing, one scroll below the button that everyone presses.</p>
+        <table>
+            <thead><tr><th>Line to find</th><th>What it usually means</th><th>What it costs if you miss it</th></tr></thead>
+            <tbody>
+            <tr>
+            <td>Not included: transport</td><td>Getting to the meeting point is your problem</td><td>A taxi at the last minute</td></tr>
+            <tr>
+            <td>Not included: meals and drinks</td><td>The set menu is extra, often paid on site</td><td>A day budgeted on the ticket price</td></tr>
+            <tr>
+            <td>Not included: gratuities</td><td>Tips are expected, not billed</td><td>Cash you did not withdraw</td></tr>
+            <tr>
+            <td>Deposit or equipment hire</td><td>Refundable or not, stated per listing</td><td>A second payment at the counter</td></tr>
+            <tr>
+            <td>Optional add-on</td><td>A better seat, a photo, an upgrade</td><td>The base product is all you bought</td></tr>
+            </tbody>
+        </table>
+        <p>Full range and current prices: <a href="https://www.linkbux.com/track/4ec6tyqBRrvRsM1iHALSAQNT47RSLTDiXIoxaMTsLa660jSxYZQU_bgRk_b9T4aow_aQ55nUL92G8YBJ27HgrRaZAo1DYGTZBfO?url=https%3A%2F%2Fwww.klook.com" target="_blank" rel="sponsored nofollow noopener">Shop Klook</a>.</p>
+        <h2>The distinction people miss: not included, not permitted</h2>
+        <p>An exclusion is not always about money. Some listings exclude categories of guest, items or behaviour: age limits on a ride, a minimum age for a dive, no outside food, no tripods, no bare feet, no luggage in a locker room. Those rules are also written in the listing, and they are not negotiable at the gate. Booking four adult tickets for a family with a nine-year-old, or arriving with a suitcase for a tour that has nowhere to keep it, is the same mistake in two forms: the product was never the right one.</p>
+        <p>The practical version of this check is short. Read the exclusion block and ask of each line: does this cost me money, or does it stop me entering? The first kind you can budget for. The second kind means you should be looking at a different option, and no amount of careful planning around the edges will fix it.</p>
+        <h2>Cancellation is a window with an edge</h2>
+        <p>Cancellation terms belong to the option, not to the platform. The listing states a cut-off: how many hours before the start a cancellation is accepted, and whether the date can be moved instead. Inside the window the money usually comes back; outside it, the voucher keeps its value and loses its use. Two options on the same page can carry different cut-offs, which is why a flexible option at a slightly higher price is often the cheaper one when a connecting flight is involved.</p>
+        <p>Read the cut-off in the unit the listing uses, then convert it into a local time you will remember. Thirty-six hours before a nine in the morning start is not the same evening as thirty-six hours before an eight in the evening start.</p>
+        <h2>Deposits, no-shows and the line nobody reads</h2>
+        <p>Some products take a deposit rather than the full amount, and the balance is paid on arrival. Others are simply non-refundable once confirmed. A no-show is treated as a cancellation made too late, which means the money is gone even though nothing happened. If the plan is fragile — a ferry, a flight, a child who may be ill — pay for the option whose terms match that fragility rather than the one with the lowest headline price.</p>
+        <p>There is one more line worth finding: what the operator does when they cancel. Weather, minimum numbers and technical problems are the usual reasons, and a listing that states the alternative — a later slot, a different day, a refund — tells you how the day will end if it does not start.</p>
+        <h2>Read the listing in this order</h2>
+        <p>The order matters, because each line changes the value of the one before it.</p>
+        <ul>
+            <li>Inclusions: what the ticket actually gets you into, and for how long.</li>
+            <li>Exclusions: the money lines, counted in cash rather than assumed away.</li>
+            <li>Rules: age, height, dress, luggage and behaviour limits that can stop entry.</li>
+            <li>Cut-off: how many hours before the start a cancellation is accepted.</li>
+            <li>Date change: whether the booking can be moved instead of cancelled.</li>
+            <li>Payment: deposit now or full amount, and what is paid on arrival.</li>
+            <li>Voucher format: phone, print, or exchanged for a paper ticket at a counter.</li>
+        </ul>
+        <h2>The discount banner and the real total</h2>
+        <p>Banners such as "At least 10% off" and the small figures inside listings — a <strong>$5</strong> card, for example — describe a promotion and a fragment of a price, not your total. Add the exclusions you now know about to the option price you selected, and compare that number with the alternative you were considering. A discounted ticket that excludes the transfer is often more expensive than a full-price ticket that includes it.</p>
+        <h2>When the plan is likely to move</h2>
+        <p>If you are booking more than a month ahead, or the trip depends on another booking, assume something will move. In that case the flexible option is not an upsell; it is insurance with a stated price. The same logic applies to the "Nearby Hotels & Places to Stay" tab, where a room rate carries its own cut-off and usually its own city tax, paid on arrival.</p>
+        <blockquote><p>The price on the button is an invitation. The exclusion and cancellation lines are the contract.</p></blockquote>
+        <h2>Three confirmations before you pay</h2>
+        <p>A booking that fits your plan is made of three confirmations: the option includes what you need, the exclusions are affordable once counted, and the cut-off sits later than your last possible change of mind. Answer those three and the rest is routine.</p>
+        <div class="buy-block">
+            <p><a class="btn-neon" href="https://www.linkbux.com/track/4ec6tyqBRrvRsM1iHALSAQNT47RSLTDiXIoxaMTsLa660jSxYZQU_bgRk_b9T4aow_aQ55nUL92G8YBJ27HgrRaZAo1DYGTZBfO?url=https%3A%2F%2Fwww.klook.com" target="_blank" rel="sponsored nofollow noopener">Read Klook listings</a></p>
+        </div>
+        <p>Terms, inclusions and cut-offs are stated per product and per option, and they change with the date, so read the listing for the date you are actually booking. <strong>Two minutes on the exclusion and cancellation lines saves more than the discount you were chasing.</strong></p>
+        <p style="font-size:13px;color:#888;">Prices and availability are checked at the time of writing and may change. Some links on this page are affiliate links, which may earn us a commission at no extra cost to you.</p>
+
+    </div>
+</main>
+
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Verdict Field</h4>
+                <p>An independent review desk for tech, home, style and travel. Real testing, plain-language verdicts and no paid placements.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <a href="../index.html#guides">Tech & Desk</a>
+                <a href="../index.html#guides">Home & Living</a>
+                <a href="../index.html#guides">Style & Gear</a>
+                <a href="../index.html#guides">Travel & Car Hire</a>
+            </div>
+            <div class="footer-col">
+                <h4>Pages</h4>
+                <a href="../index.html">Home</a>
+                <a href="../index.html#guides">All Reviews</a>
+                <a href="../index.html#about">About Us</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="../index.html#privacy">Privacy Policy</a>
+                <a href="../index.html#privacy">Affiliate Disclosure</a>
+                <a href="../index.html#privacy">Disclaimer</a>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 Verdict Field. All Rights Reserved.
+        </div>
+    </div>
+</footer>
+
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+    });
+});
+</script>
+</body>
+</html>

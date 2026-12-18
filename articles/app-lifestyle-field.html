@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergent: replacing the spreadsheet nobody trusts | Verdict Field</title>
+    <meta name="description" content="How to turn a shared spreadsheet into a hosted internal tool with Emergent: the columns to describe, the four promises to test, and who has to log in.">
+    <link rel="canonical" href="https://verdictfield.com/articles/app-lifestyle-field">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Emergent: replacing the spreadsheet nobody trusts | App">
+    <meta property="og:description" content="How to turn a shared spreadsheet into a hosted internal tool with Emergent: the columns to describe, the four promises to test, and who has to log in.">
+    <meta property="og:url" content="https://verdictfield.com/articles/app-lifestyle-field">
+    <meta property="og:site_name" content="Verdict Field">
+    <meta name="twitter:card" content="summary">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #07070D;
+            --panel: #0F0F1A;
+            --magenta: #FF2E9A;
+            --cyan: #00E5FF;
+            --violet: #8B5CF6;
+            --white: #F2F2FA;
+            --muted: #8F8FA8;
+            --t: all 0.3s ease;
+        }
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg);
+            color: var(--white);
+            line-height: 1.8;
+        }
+        h1,h2,h3,h4 { font-family: 'Syne', sans-serif; text-transform: uppercase; }
+        .container { max-width: 1260px; margin: 0 auto; padding: 0 24px; }
+        header {
+            position: sticky; top: 0; z-index: 999;
+            background: rgba(7,7,13,0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,46,154,0.25);
+        }
+        .nav-wrap { display: flex; justify-content: space-between; align-items: center; height: 70px; }
+        .logo {
+            font-family: 'Syne', sans-serif; font-size: 21px; font-weight: 800;
+            text-decoration: none; color: var(--white); letter-spacing: 1px;
+        }
+        .logo span { color: var(--magenta); text-shadow: 0 0 16px rgba(255,46,154,0.7); }
+        .nav-links a {
+            color: var(--muted); text-decoration: none; margin-left: 28px;
+            font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; transition: var(--t);
+        }
+        .nav-links a:hover { color: var(--cyan); text-shadow: 0 0 12px rgba(0,229,255,0.6); }
+        .article-wrap { max-width: 820px; margin: 60px auto; }
+        .post-meta { color: var(--cyan); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 20px; }
+        .article-wrap h1 { font-size: 40px; line-height: 1.2; margin-bottom: 30px; }
+        .article-wrap h1 .grad {
+            background: linear-gradient(90deg, var(--magenta), var(--violet), var(--cyan));
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        .article-body p { font-size: 17px; color: var(--muted); margin-bottom: 22px; }
+        .article-body h2 { font-size: 25px; margin: 44px 0 20px; color: var(--magenta); text-shadow: 0 0 18px rgba(255,46,154,0.35); }
+        .pros-cons {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 40px 0; padding: 30px;
+            background: var(--panel); border: 1px solid rgba(255,255,255,0.1);
+            border-top: 2px solid var(--cyan);
+        }
+        .pros h3 { color: var(--cyan); margin-bottom: 14px; }
+        .cons h3 { color: var(--magenta); margin-bottom: 14px; }
+        .pros p, .cons p { color: var(--muted); font-size: 15px; margin-bottom: 6px; }
+        .buy-block {
+            text-align: center; padding: 44px;
+            background: var(--panel); border: 1px solid rgba(255,46,154,0.4);
+            margin: 50px 0; box-shadow: 0 0 36px rgba(255,46,154,0.12);
+        }
+        .buy-block h3 { margin-bottom: 16px; font-size: 24px; }
+        .buy-block p { color: var(--muted); margin-bottom: 8px; }
+        .btn-neon {
+            display: inline-block; margin-top: 18px; padding: 16px 44px;
+            background: var(--magenta); color: #07070D; text-decoration: none;
+            font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
+            box-shadow: 0 0 24px rgba(255,46,154,0.45); transition: var(--t);
+        }
+        .btn-neon:hover { transform: translateY(-3px); box-shadow: 0 0 40px rgba(255,46,154,0.7); }
+        .related-posts { margin-top: 70px; }
+        .related-posts h2 { font-size: 24px; margin-bottom: 24px; }
+        .related-posts a { color: var(--cyan); text-decoration: none; display: block; margin-bottom: 8px; }
+        .related-posts a:hover { text-shadow: 0 0 12px rgba(0,229,255,0.6); }
+        footer {
+            border-top: 1px solid rgba(255,46,154,0.2); padding: 56px 0 30px; margin-top: 80px;
+        }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 44px; }
+        .footer-col h4 { color: var(--magenta); margin-bottom: 18px; font-size: 14px; letter-spacing: 1px; }
+        .footer-col p { color: var(--muted); font-size: 14px; }
+        .footer-col a { display: block; color: var(--muted); text-decoration: none; margin-bottom: 10px; font-size: 14px; transition: var(--t); }
+        .footer-col a:hover { color: var(--cyan); }
+        .copyright { text-align: center; color: var(--muted); font-size: 13px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.06); }
+        @media(max-width:768px){ .pros-cons{grid-template-columns:1fr;} .footer-grid{grid-template-columns:1fr 1fr;} .article-wrap h1{font-size:30px;} }
+        @media(max-width:600px){ .footer-grid{grid-template-columns:1fr;} .nav-links{display:none;} }
+    </style>
+<style>.article-body table{width:100%;border-collapse:collapse;margin:28px 0;font-size:15px;color:var(--white)}.article-body th,.article-body td{border-bottom:1px solid rgba(0,229,255,.25);padding:10px 12px;text-align:left;vertical-align:top}.article-body th{color:var(--cyan);font-size:12px;letter-spacing:.08em;text-transform:uppercase}.article-body blockquote{margin:28px 0;padding:18px 22px;border-left:3px solid var(--magenta);background:var(--panel);color:var(--white);font-size:19px;line-height:1.55}.article-body ul{margin:0 0 22px 22px}.article-body li{margin-bottom:8px}</style>
+</head>
+<body>
+<header>
+    <div class="container nav-wrap">
+        <a href="../index.html" class="logo">VERDICT<span>FIELD</span></a>
+        <nav class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="../index.html#guides">Reviews</a>
+            <a href="../index.html#about">About Us</a>
+            <a href="../index.html#privacy">Privacy Policy</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container article-wrap">
+    <div class="post-meta">Published 2026-12-17 &middot; Updated 2026-12-17 | module: Software</div>
+    <h1>Emergent: replacing the spreadsheet nobody trusts</h1>
+
+    <div class="article-body">
+        <p>Somewhere in the business there is a spreadsheet that two people edit, a third person exports to PDF, and nobody quite trusts on a Friday. That spreadsheet is a better brief for an AI app builder than any business plan, because it already contains the fields, the states and the arguments. Emergent's page makes four promises: frontend plus backend, apps without an IDE, a live hosted app, and code you own. An internal tool rebuilt from a real spreadsheet is the smallest project that tests all four at once.</p>
+        <h2>Translate the sheet, not the strategy</h2>
+        <p>The first prompt should describe the spreadsheet as it exists, column by column, including <strong>the column that is always wrong</strong>. That last part matters most: the column people correct by hand is the problem you are actually solving, and the app that does not fix it will be abandoned in a fortnight.</p>
+        <table>
+            <thead><tr><th>What is in the sheet</th><th>What to ask for</th><th>What you have to decide</th></tr></thead>
+            <tbody>
+            <tr>
+            <td>A list of names, one per row</td><td>A table view with search and sort</td><td>Who is allowed to add a row</td></tr>
+            <tr>
+            <td>A status column people argue about</td><td>A fixed set of statuses with a colour</td><td>The exact permitted values</td></tr>
+            <tr>
+            <td>A date column, half of it blank</td><td>A date field that cannot be left empty</td><td>What a missing date means</td></tr>
+            <tr>
+            <td>A total someone recalculates by hand</td><td>A calculated field</td><td>Whether the total is per row or per month</td></tr>
+            <tr>
+            <td>A photo or a PDF attached to a row</td><td>An upload field</td><td>Where the file lives and who can see it</td></tr>
+            <tr>
+            <td>A 'last updated by' column</td><td>A record of who changed what</td><td>Whether you need a full audit trail</td></tr>
+            </tbody>
+        </table>
+        <p>Full range and current prices: <a href="https://www.linkbux.com/track/0fdbtWPnvC4lSu45I5J_bEQyg79gPMQpVNOQ1xuEg_bCgLDBa26qGRZkUIYs46riP7rY8lHXpRIQDQsUOh?url=https%3A%2F%2Fwww.emergent.sh%2F" target="_blank" rel="sponsored nofollow noopener">Shop App</a>.</p>
+        <p>Every row in that table is a decision you make once and the app then enforces forever. That is the whole argument for replacing the spreadsheet: not that the app looks better, but that it stops three people from making the same decision three different ways on the same afternoon.</p>
+        <h2>The four promises are four tests</h2>
+        <p>Frontend plus backend means the thing can store data rather than merely display it. If the record does not survive a refresh, the first promise failed and nothing after it matters. Apps without an IDE means you never open a code editor to get a working screen, which is only true if the generated app runs without you installing anything. A live hosted app means there is a URL you can send to someone who is not you. Code you own means you can take it out again. Test them in that order, because each one depends on the one before it.</p>
+        <h2>Decide who logs in before you generate anything</h2>
+        <p>Most internal tools die at the login screen, in one of two ways. Either there is no login at all, so everyone shares a link and nobody knows who changed the record, or there is a full account system with roles and invitations, and the tool becomes a project about permissions instead of a tool about work. For a two-person team with nothing sensitive in it, a single shared link and a name field may be the honest answer. For anything touching money, client data or personal details, it must be a real account per person. Decide that in the first prompt, because adding authentication later is the change that most often breaks a build that was working.</p>
+        <h2>The Monday morning test</h2>
+        <p>A tool that only works while the person who built it is watching is not a tool. The test is a Monday morning: someone opens the URL on a phone, adds a row the way they would in the spreadsheet, and nothing in that process needs explaining. Run the test with the person who uses the sheet, not with the person who asked for the app. If they hesitate at any step, the design is wrong rather than the user, and the fix belongs in the empty state, the field labels and the order of the buttons.</p>
+        <h2>Hand it over with three things, not two</h2>
+        <p>If you are building this for someone else, hand over the URL, an export of the current data, and a one-page note saying what each field means and what to do when a record is wrong. The page's claim that you own the code is what makes the third item possible: whoever inherits the tool should be able to move it, change it or leave it. Without that, you have not replaced the spreadsheet, you have added a second place where the truth might be, and the shared sheet will survive beside the app for another year.</p>
+        <h2>When to keep the spreadsheet</h2>
+        <p>Not everything deserves a build. Keep the sheet if fewer than three people touch it, if it changes less than once a week, and if there is exactly one question it answers. Build the app when the same information has to be typed twice, when two people need it at the same moment, or when the status column causes an argument every month. Those three conditions are a better trigger than the novelty of a prompt box, and they are also the conditions under which a bad first build is still worth improving.</p>
+        <h2>What to skip</h2>
+        <ul>
+            <li>Roles, invitations and permissions in the first prompt, unless the data is genuinely sensitive.</li>
+            <li>Payments, email notifications and an admin panel before the first screen works.</li>
+            <li>A dashboard before there is data worth charting.</li>
+            <li>Rebuilding from scratch because the output was 70% right.</li>
+            <li>A logo and a colour palette for a tool four people will use on one screen.</li>
+        </ul>
+        <blockquote><p>The spreadsheet was never the problem. Three people reading the same column three ways was the problem.</p></blockquote>
+        <h2>The short version</h2>
+        <p>Write down the columns, mark the one that is always wrong, and decide who logs in. Describe that in a single prompt, sign in with Google, Apple, email, phone or SSO, and generate. Test the hosted URL on a phone, add a row, refresh, and confirm the data is still there. Then run the Monday morning test with the person who actually uses the sheet, hand over the URL, the export and the note, and keep the code within reach. If fewer than three people touch the sheet, keep the sheet.</p>
+        <div class="buy-block">
+            <p><a class="btn-neon" href="https://www.linkbux.com/track/0fdbtWPnvC4lSu45I5J_bEQyg79gPMQpVNOQ1xuEg_bCgLDBa26qGRZkUIYs46riP7rY8lHXpRIQDQsUOh?url=https%3A%2F%2Fwww.emergent.sh%2F" target="_blank" rel="sponsored nofollow noopener">Start building with Emergent</a></p>
+        </div>
+        <p>The four capabilities, the sign-in options and the example builds are as described on the page at the time of writing; plans and limits change, so confirm the current offer before committing.</p>
+        <p style="font-size:13px;color:#888;">Prices and availability are checked at the time of writing and may change. Some links on this page are affiliate links, which may earn us a commission at no extra cost to you.</p>
+
+    </div>
+</main>
+
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Verdict Field</h4>
+                <p>An independent review desk for tech, home, style and travel. Real testing, plain-language verdicts and no paid placements.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <a href="../index.html#guides">Tech & Desk</a>
+                <a href="../index.html#guides">Home & Living</a>
+                <a href="../index.html#guides">Style & Gear</a>
+                <a href="../index.html#guides">Travel & Car Hire</a>
+            </div>
+            <div class="footer-col">
+                <h4>Pages</h4>
+                <a href="../index.html">Home</a>
+                <a href="../index.html#guides">All Reviews</a>
+                <a href="../index.html#about">About Us</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="../index.html#privacy">Privacy Policy</a>
+                <a href="../index.html#privacy">Affiliate Disclosure</a>
+                <a href="../index.html#privacy">Disclaimer</a>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 Verdict Field. All Rights Reserved.
+        </div>
+    </div>
+</footer>
+
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+    });
+});
+</script>
+</body>
+</html>
